@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pomodoro Options</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial; margin: 20px; max-width: 640px; }
+    label { display: block; margin: 12px 0; }
+    input { padding: 8px; border-radius: 8px; border: 1px solid #ddd; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid #ddd; background: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Pomodoro Settings</h1>
+  <label>Work minutes: <input id="work" type="number" min="1" value="25" /></label>
+  <label>Break minutes: <input id="break" type="number" min="1" value="5" /></label>
+  <label>Long break minutes: <input id="longBreak" type="number" min="1" value="15" /></label>
+  <label>Cycles until long break: <input id="cycles" type="number" min="1" value="4" /></label>
+  <button id="save">Save</button>
+  <script>
+    const DEFAULTS = { workMinutes:25, breakMinutes:5, longBreakMinutes:15, cyclesUntilLongBreak:4 };
+    async function load() {
+      const s = await chrome.storage.sync.get(DEFAULTS);
+      document.getElementById('work').value = s.workMinutes;
+      document.getElementById('break').value = s.breakMinutes;
+      document.getElementById('longBreak').value = s.longBreakMinutes;
+      document.getElementById('cycles').value = s.cyclesUntilLongBreak;
+    }
+    document.getElementById('save').addEventListener('click', async () => {
+      const workMinutes = Number(document.getElementById('work').value || 25);
+      const breakMinutes = Number(document.getElementById('break').value || 5);
+      const longBreakMinutes = Number(document.getElementById('longBreak').value || 15);
+      const cyclesUntilLongBreak = Number(document.getElementById('cycles').value || 4);
+      await chrome.storage.sync.set({ workMinutes, breakMinutes, longBreakMinutes, cyclesUntilLongBreak });
+      alert('Saved!');
+    });
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Simple Pomodoro",
+  "description": "A no-frills Pomodoro timer with work/break cycles, notifications, and saved settings.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Pomodoro",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html"
+}
